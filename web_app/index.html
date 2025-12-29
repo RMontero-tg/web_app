@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Telegram Wheel of Fortune</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Заголовок -->
+        <header class="header">
+            <h1>🎰 Telegram Wheel</h1>
+            <div class="user-info" id="userInfo">
+                <span id="spinsCount">Спинов: 0/3</span>
+                <button onclick="app.showProfile()">👤</button>
+            </div>
+        </header>
+
+        <!-- Информация о Telegram пользователе -->
+        <div id="telegramUserInfo"></div>
+
+        <!-- Основной экран -->
+        <main id="mainScreen">
+            <!-- Экран авторизации -->
+            <div id="authScreen" class="screen">
+                <div class="card">
+                    <h2>🔐 Авторизация через Telegram</h2>
+                    
+                    <div id="telegramInfo">
+                        <p>Для участия в розыгрышах требуется авторизация через ваш Telegram аккаунт.</p>
+                        
+                        <div style="text-align: center; margin: 20px 0;">
+                            <div style="font-size: 48px; margin-bottom: 15px;">📱</div>
+                            <p>Вы уже в Telegram Web App!</p>
+                            <p style="color: #666; font-size: 14px;">
+                                Используются данные вашего Telegram профиля
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <button onclick="submitAuth()" class="btn btn-primary">
+                        ✅ Авторизоваться через Telegram
+                    </button>
+                    
+                    <div style="margin-top: 20px; padding: 15px; background: #f8f9fa; border-radius: 10px;">
+                        <h4 style="margin-top: 0;">Что мы получаем:</h4>
+                        <ul style="margin: 10px 0; padding-left: 20px; font-size: 14px;">
+                            <li>🆔 Ваш ID пользователя</li>
+                            <li>👤 Имя и фамилию</li>
+                            <li>🔗 Username (если есть)</li>
+                            <li>🌐 Язык интерфейса</li>
+                        </ul>
+                        <p style="font-size: 12px; color: #666; margin-bottom: 0;">
+                            ⚠️ Мы не получаем доступ к вашим сообщениям, контактам и другим личным данным.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Экран рулетки -->
+            <div id="gameScreen" class="screen hidden">
+                <!-- Информация о пользователе -->
+                <div class="user-card" style="margin-bottom: 20px;">
+                    <div id="currentUserInfo">
+                        <!-- Информация загружается скриптом -->
+                    </div>
+                </div>
+                
+                <div class="wheel-container">
+                    <canvas id="wheelCanvas" width="300" height="300"></canvas>
+                    <div class="wheel-center">
+                        <button onclick="spinWheel()" class="btn-spin">🎯 КРУТИТЬ!</button>
+                    </div>
+                    <div class="pointer"></div>
+                </div>
+                
+                <div class="stats">
+                    <div class="stat">
+                        <span>🎰 Сегодня:</span>
+                        <span id="spinsToday">0/3</span>
+                    </div>
+                    <div class="stat">
+                        <span>📦 Призов:</span>
+                        <span id="totalPrizes">0</span>
+                    </div>
+                </div>
+                
+                <div class="actions">
+                    <button onclick="app.showPrizes()" class="btn btn-secondary">📦 Мои призы</button>
+                    <button onclick="app.showAuth()" class="btn btn-outline">⚙️ Профиль</button>
+                </div>
+            </div>
+
+            <!-- Экран призов -->
+            <div id="prizesScreen" class="screen hidden">
+                <div class="prizes-header">
+                    <h2>📦 Мои призы</h2>
+                    <button onclick="app.showGame()" class="btn-back">← Назад</button>
+                </div>
+                
+                <div id="prizesList" class="prizes-list">
+                    <p>Загрузка ваших призов...</p>
+                </div>
+            </div>
+        </main>
+
+        <!-- Модальное окно с результатом -->
+        <div id="resultModal" class="modal hidden">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>🎉 Поздравляем!</h2>
+                    <button onclick="app.closeModal()" class="btn-close">×</button>
+                </div>
+                <div class="modal-body">
+                    <div id="prizeResult" class="prize-result">
+                        <!-- Результат будет здесь -->
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button onclick="app.closeModal()" class="btn btn-primary">Супер!</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Профиль -->
+        <div id="profileModal" class="modal hidden">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>👤 Мой профиль</h2>
+                    <button onclick="app.closeProfile()" class="btn-close">×</button>
+                </div>
+                <div class="modal-body">
+                    <div id="profileInfo">
+                        <!-- Информация профиля -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="wheel.js"></script>
+</body>
+</html>
